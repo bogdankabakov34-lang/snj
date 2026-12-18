@@ -47,10 +47,11 @@ jobs:
         if: steps.build.outputs.result == '0'
         run: |
           mkdir -p minecraft-mod/artifacts
+          rm -f minecraft-mod/build-diagnostics/latest-build.txt
           cp minecraft-mod/build/libs/snj-closed-room-1.1.0.jar minecraft-mod/artifacts/SNJ-Closed-Room-Forge-1.18.2.jar
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add minecraft-mod/artifacts/SNJ-Closed-Room-Forge-1.18.2.jar
+          git add -A minecraft-mod/artifacts minecraft-mod/build-diagnostics
           if ! git diff --cached --quiet; then
             git commit -m "Add built Forge 1.18.2 mod jar"
             git push origin "HEAD:${GITHUB_REF_NAME}"

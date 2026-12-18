@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -81,7 +81,7 @@ public final class NightmareClient {
     }
 
     @SubscribeEvent
-    public static void screenOverlay(GuiScreenEvent.DrawScreenEvent.Post event) {
+    public static void screenOverlay(ScreenEvent.DrawScreenEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
         PoseStack pose = event.getPoseStack();
@@ -89,7 +89,7 @@ public final class NightmareClient {
         int height = mc.getWindow().getGuiScaledHeight();
         float dread = intensity();
         drawDread(pose, width, height, dread);
-        if (event.getGui() instanceof AbstractContainerScreen<?> && dread > 0.08f) {
+        if (event.getScreen() instanceof AbstractContainerScreen<?> && dread > 0.08f) {
             // Render-only drifting afterimages over inventory icons. Slot contents and click targets stay intact.
             drawContainerAfterimages(event, mc, dread);
         }
@@ -157,10 +157,10 @@ public final class NightmareClient {
         }
     }
 
-    private static void drawContainerAfterimages(GuiScreenEvent.DrawScreenEvent.Post event, Minecraft mc, float dread) {
+    private static void drawContainerAfterimages(ScreenEvent.DrawScreenEvent.Post event, Minecraft mc, float dread) {
         // Keep this restrained: occasional duplicate ghosts suggest the remembered item position is wrong.
         Random glitch = new Random(ticksInRoom / 12L * 101L);
-        AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) event.getGui();
+        AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) event.getScreen();
         // Vanilla player inventory geometry. Copies drift from their slots as render-only hallucinations.
         int left = (screen.width - 176) / 2;
         int top = (screen.height - 166) / 2;
