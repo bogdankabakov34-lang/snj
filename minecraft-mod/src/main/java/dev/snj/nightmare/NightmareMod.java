@@ -50,7 +50,7 @@ public final class NightmareMod {
 
         data.putBoolean(ENTERED_TAG, true);
         player.teleportTo(level, roomX + 0.5, roomY + 2.0, roomZ + 0.5, player.getYRot(), 0.0f);
-        player.sendSystemMessage(new net.minecraft.network.chat.TextComponent("§8Комната закрылась. Воздух здесь уже был."));
+        player.sendMessage(new net.minecraft.network.chat.TextComponent("§8Комната закрылась. Воздух здесь уже был."), net.minecraft.Util.NIL_UUID);
     }
 
     private static boolean isEmptyRoomVolume(ServerLevel level, int x, int y, int z) {
