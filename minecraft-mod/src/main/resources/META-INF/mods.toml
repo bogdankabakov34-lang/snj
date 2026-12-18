@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[40,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="snjhorror"
+version="1.1.0"
+displayName="SNJ: Закрытая комната"
+authors="SNJ"
+description='''Нарастающий одиночный психологический хоррор: игрок оказывается в запертой комнате, а мир медленно распадается на визуальные галлюцинации.'''
+
+[[dependencies.snjhorror]]
+modId="forge"
+mandatory=true
+versionRange="[40.2.0,41)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.snjhorror]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.18.2,1.19)"
+ordering="NONE"
+side="BOTH"
