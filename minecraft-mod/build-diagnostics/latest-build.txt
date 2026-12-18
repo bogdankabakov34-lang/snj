@@ -1,0 +1,86 @@
+
+Welcome to Gradle 7.6.4!
+
+Here are the highlights of this release:
+ - Added support for Java 19.
+ - Introduced `--rerun` flag for individual task rerun.
+ - Improved dependency block for test suites to be strongly typed.
+ - Added a pluggable system for Java toolchains provisioning.
+
+For more details see https://docs.gradle.org/7.6.4/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.6.4/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+WARNING: This project is configured to use the official obfuscation mappings provided by Mojang. These mapping fall under their associated license, you should be fully aware of this license. For the latest license text, refer below, or the reference copy here: https://github.com/MinecraftForge/MCPConfig/blob/master/Mojang.md, You can hide this warning by running the `hideOfficialWarningUntilChanged` task
+WARNING: (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+Setting up MCP environment
+Initializing steps
+Executing steps
+ > Running 'downloadManifest'
+ > Running 'downloadJson'
+ > Running 'downloadClient'
+ > Running 'downloadServer'
+ > Running 'extractServer'
+ > Running 'downloadClientMappings'
+ > Running 'mergeMappings'
+ > Running 'stripClient'
+ > Running 'stripServer'
+ > Running 'merge'
+ > Running 'listLibraries'
+ > Running 'rename'
+Stopping at requested step: /home/runner/.gradle/caches/forge_gradle/mcp_repo/de/oceanlabs/mcp/mcp_config/1.18.2-20220404.173914/joined/rename/output.jar
+[21:14:23] [main/INFO]: Writing debug log file accesstransform.log
+[21:14:23] [main/INFO]: Access Transformer processor running version 8.0.7+8.0.7+master.43473d43
+[21:14:23] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.18.2-40.2.21/forge-1.18.2-40.2.21-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.18.2-40.2.21_mapped_official_1.18.2/forge-1.18.2-40.2.21_mapped_official_1.18.2.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/snj/snj/minecraft-mod/build/_atJar_4/parent_at.cfg]
+[21:14:23] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.18.2-40.2.21/forge-1.18.2-40.2.21-injected.jar
+[21:14:23] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.18.2-40.2.21_mapped_official_1.18.2/forge-1.18.2-40.2.21_mapped_official_1.18.2.jar
+[21:14:23] [main/INFO]: Transformer file /home/runner/work/snj/snj/minecraft-mod/build/_atJar_4/parent_at.cfg
+[21:14:23] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.18.2-40.2.21_mapped_official_1.18.2/forge-1.18.2-40.2.21_mapped_official_1.18.2.jar, overwriting
+[21:14:25] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.18.2-40.2.21_mapped_official_1.18.2/forge-1.18.2-40.2.21_mapped_official_1.18.2.jar
+Creating SRG -> MCP TSRG
+
+> Task :compileJava
+/home/runner/work/snj/snj/minecraft-mod/src/main/java/dev/snj/nightmare/NightmareClient.java:8: error: cannot find symbol
+import net.minecraftforge.client.event.GuiScreenEvent;
+                                      ^
+  symbol:   class GuiScreenEvent
+  location: package net.minecraftforge.client.event
+/home/runner/work/snj/snj/minecraft-mod/src/main/java/dev/snj/nightmare/NightmareClient.java:84: error: package GuiScreenEvent.DrawScreenEvent does not exist
+    public static void screenOverlay(GuiScreenEvent.DrawScreenEvent.Post event) {
+                                                                   ^
+/home/runner/work/snj/snj/minecraft-mod/src/main/java/dev/snj/nightmare/NightmareClient.java:160: error: package GuiScreenEvent.DrawScreenEvent does not exist
+    private static void drawContainerAfterimages(GuiScreenEvent.DrawScreenEvent.Post event, Minecraft mc, float dread) {
+                                                                               ^
+/home/runner/work/snj/snj/minecraft-mod/src/main/java/dev/snj/nightmare/NightmareMod.java:53: error: cannot find symbol
+        player.sendSystemMessage(net.minecraft.network.chat.Component.literal("§8Комната закрылась. Воздух здесь уже был."));
+                                                                     ^
+  symbol:   method literal(String)
+  location: interface Component
+4 errors
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797628391021.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 8.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+See https://docs.gradle.org/7.6.4/userguide/command_line_interface.html#sec:command_line_warnings
+
+BUILD FAILED in 1m 30s
+1 actionable task: 1 executed
